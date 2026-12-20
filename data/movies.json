@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "id": "movie-001",
+    "title": "Interstellar",
+    "genre": "Sci-Fi",
+    "year": 2014,
+    "rating": 8.7,
+    "createdAt": "2026-12-20T10:00:00.000Z",
+    "updatedAt": "2026-12-20T10:00:00.000Z"
+  },
+  {
+    "id": "movie-002",
+    "title": "Inception",
+    "genre": "Sci-Fi",
+    "year": 2010,
+    "rating": 8.8,
+    "createdAt": "2026-12-20T10:00:00.000Z",
+    "updatedAt": "2026-12-20T10:00:00.000Z"
+  },
+  {
+    "id": "movie-003",
+    "title": "The Dark Knight",
+    "genre": "Action",
+    "year": 2008,
+    "rating": 9,
+    "createdAt": "2026-12-20T10:00:00.000Z",
+    "updatedAt": "2026-12-20T10:00:00.000Z"
+  },
+  {
+    "id": "movie-004",
+    "title": "The Green Mile",
+    "genre": "Drama",
+    "year": 1999,
+    "rating": 8.6,
+    "createdAt": "2026-12-20T10:00:00.000Z",
+    "updatedAt": "2026-12-20T10:00:00.000Z"
+  },
+  {
+    "id": "movie-005",
+    "title": "Avatar",
+    "genre": "Fantasy",
+    "year": 2009,
+    "rating": 7.9,
+    "createdAt": "2026-12-20T10:00:00.000Z",
+    "updatedAt": "2026-12-20T10:00:00.000Z"
+  }
+]
