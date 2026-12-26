@@ -1,4 +1,3 @@
-
 const fs = require('fs/promises');
 const path = require('path');
 
@@ -10,6 +9,7 @@ async function readAll() {
         return JSON.parse(data);
     } catch (error) {
         if (error.code === 'ENOENT') {
+            await fs.mkdir(path.dirname(filePath), { recursive: true });
             await fs.writeFile(filePath, '[]');
             return [];
         }
@@ -18,6 +18,7 @@ async function readAll() {
 }
 
 async function writeAll(movies) {
+    await fs.mkdir(path.dirname(filePath), { recursive: true });
     await fs.writeFile(filePath, JSON.stringify(movies, null, 2));
 }
 

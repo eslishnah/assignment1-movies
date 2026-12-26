@@ -1,26 +1,29 @@
 function sendJson(res, status, data, headers = {}) {
+    if (status === 204) {
+        res.writeHead(204, headers);
+        res.end();
+        return;
+    }
+
     res.writeHead(status, {
         'Content-Type': 'application/json; charset=utf-8',
         ...headers
     });
-
-    if (status === 204) {
-        res.end();
-        return;
-    }
 
     res.end(JSON.stringify(data));
 }
 
 function parseBody(req) {
     return new Promise((resolve, reject) => {
-        let body = '';
+        const chunks = [];
 
         req.on('data', (chunk) => {
-            body += chunk;
+            chunks.push(chunk);
         });
 
         req.on('end', () => {
+            const body = Buffer.concat(chunks).toString('utf8');
+
             if (!body.trim()) {
                 const err = new Error('Request body is required');
                 err.statusCode = 400;
@@ -31,7 +34,7 @@ function parseBody(req) {
             let data;
             try {
                 data = JSON.parse(body);
-            } catch (error) {
+            } catch {
                 const err = new Error('Invalid JSON');
                 err.statusCode = 400;
                 reject(err);

@@ -1,4 +1,3 @@
-
 const handlers = require('./handlers');
 const { sendJson } = require('./utils');
 
@@ -49,7 +48,14 @@ async function router(req, res) {
     const match = path.match(/^\/api\/movies\/([^/]+)$/);
 
     if (match) {
-        const id = decodeURIComponent(match[1]);
+        let id;
+        try {
+            id = decodeURIComponent(match[1]);
+        } catch {
+            return sendJson(res, 400, {
+                error: { status: 400, message: 'Invalid movie id' }
+            });
+        }
 
         if (method === 'GET') {
             return handlers.getMovie(req, res, id);

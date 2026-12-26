@@ -1,4 +1,3 @@
-
 const { readAll, writeAll } = require('./storage');
 const { validateMovie } = require('./validate');
 const { sendJson, parseBody } = require('./utils');
@@ -11,7 +10,9 @@ function cleanMovie(data) {
 
     for (const field of fields) {
         if (data[field] !== undefined) {
-            movie[field] = data[field];
+            movie[field] = typeof data[field] === 'string'
+                ? data[field].trim()
+                : data[field];
         }
     }
 
@@ -134,8 +135,7 @@ async function deleteMovie(req, res, id) {
     }
 
     await writeAll(filtered);
-    res.writeHead(204);
-    res.end();
+    sendJson(res, 204);
 }
 
 module.exports = {
